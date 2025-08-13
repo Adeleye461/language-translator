@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title></title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding: 70px;
+        background-image:url("/back.jpg");
+        background-position: center;
+        background-size: cover;
+        position: relative; 
+    }
+    h1 {
+        color: black;
+    }
+    select, textarea, button {
+        margin: 10px;
+        padding: 10px;
+        font-size: 16px;
+        border-radius: 10px;
+    }
+    textarea {
+        width: 30%;
+        height: 50px;
+        resize: none;
+    }
+    #output {
+        background: #fff;
+        border: 1px solid #ccc;
+    }
+</style>
+</head>
+<body>
+
+<h1>Global Tongue</h1>
+
+<textarea id="inputText" placeholder="Type your text here"></textarea><br>
+
+<select id="fromLang">
+    <option value="en">English</option>
+    <option value="es">Spanish</option>
+    <option value="fr">French</option>
+    <option value="de">German</option>
+    <option value="it">Italian</option>
+    <option value="pt">Portuguese</option>
+    <option value="ru">Russian</option>
+    <option value="ja">Japanese</option>
+    <option value="zh">Chinese</option>
+    <option value="ar">Arabic</option>
+</select>
+
+→
+
+<select id="toLang">
+    <option value="es">Spanish</option>
+    <option value="en">English</option>
+    <option value="fr">French</option>
+    <option value="de">German</option>
+    <option value="it">Italian</option>
+    <option value="pt">Portuguese</option>
+    <option value="ru">Russian</option>
+    <option value="ja">Japanese</option>
+    <option value="zh">Chinese</option>
+    <option value="ar">Arabic</option>
+</select><br>
+
+<button onclick="translateText()">Translate</button>
+
+<h2>Translation:</h2>
+<textarea id="output" readonly></textarea>
+
+<script>
+async function translateText() {
+    let text = document.getElementById("inputText").value.trim();
+    let fromLang = document.getElementById("fromLang").value;
+    let toLang = document.getElementById("toLang").value;
+
+    if (!text) {
+        alert("Please enter text to translate.");
+        return;
+    }
+
+    let url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${fromLang}|${toLang}`;
+
+    try {
+        let res = await fetch(url);
+        let data = await res.json();
+        document.getElementById("output").value = data.responseData.translatedText;
+    } catch (err) {
+        console.error(err);
+        alert("Translation failed. Try again.");
+    }
+}
+</script>
+
+</body>
+</html>
